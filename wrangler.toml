@@ -1,0 +1,67 @@
+# Mimeon bot v3. Two Workers from one code base:
+#   default env  -> "mimeon-v2"  (test bot, D1 mimeon-test, no cron, dashboard on preview.mykola-5ut.pages.dev)
+#   production   -> "mimeon-bot" (@MimeonBot, D1 mimeon, cron every 5 minutes, dashboard on mykola.pp.ua/admin/mimeon/)
+# Deploy:  npx wrangler@4 deploy                    (test)
+#          npx wrangler@4 deploy --env production   (prod, owner's OK)
+# Secrets (both): BOT_TOKEN, TG_SECRET, OWNER_CHAT_ID. Never in this file: the repository is public.
+# The free plan allows 5 cron triggers per account and all are used: keep the Worker names, the cron slot belongs to mimeon-bot.
+name = "mimeon-v2"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[observability.logs]
+enabled = true
+invocation_logs = false
+
+[vars]
+BOT_ENV = "test"
+R2_PREFIX = "test/v3/"
+ADMIN_SERVICES = "claude-tester"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mimeon-test"
+database_id = "8b9c4e12-28aa-4e36-8039-7466248bf37a"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "mimeon"
+
+[[services]]
+binding = "ACCOUNT"
+service = "mykola-account-preview"
+
+[triggers]
+crons = []
+
+[env.production]
+name = "mimeon-bot"
+workers_dev = true
+
+[env.production.observability.logs]
+enabled = true
+invocation_logs = false
+
+[env.production.vars]
+BOT_ENV = "production"
+R2_PREFIX = "v3/"
+ADMIN_SERVICES = "claude-tester"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "mimeon"
+database_id = "e4f06068-26ea-4bdd-be83-808e3c8d2998"
+migrations_dir = "migrations"
+
+[[env.production.r2_buckets]]
+binding = "FILES"
+bucket_name = "mimeon"
+
+[[env.production.services]]
+binding = "ACCOUNT"
+service = "mykola-account"
+
+[env.production.triggers]
+crons = ["*/5 * * * *"]

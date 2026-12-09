@@ -1,4 +1,7 @@
-Code.gs
 .DS_Store
 node_modules/
 .clasp.json
+.wrangler/
+.dev.vars
+.env*
+Code.gs

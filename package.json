@@ -1,0 +1,10 @@
+{
+  "name": "mimeon-bot",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "check-config": "node scripts/push-config.mjs test --dry-run"
+  }
+}
