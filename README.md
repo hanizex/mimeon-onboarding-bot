@@ -59,3 +59,7 @@ npx wrangler@4 deploy --env production     # @MimeonBot (mimeon-bot, cron */5)
 
 Secrets (`wrangler secret put`): `BOT_TOKEN`, `TG_SECRET`, `OWNER_CHAT_ID`. Nothing secret lives in this repository; statistics live in D1.
 The Cloudflare free plan allows 5 cron triggers per account and all are in use, so the Worker names stay the same: the cron slot belongs to `mimeon-bot`.
+
+---
+
+Built by [Mykola Kalakutskyi](https://github.com/hanizex): Senior Delivery Manager, founder of Mimeon. [mykola.pp.ua](https://mykola.pp.ua) · [LinkedIn](https://linkedin.com/in/hanizex)
